@@ -7,6 +7,7 @@ import { Trip } from '../models/trip';
 import { TripDataService } from '../services/trip-data';
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
+import { Authentication } from '../services/authentication';
 
 @Component({
   imports: [JsonPipe, CommonModule, TripCardComponent],
@@ -21,7 +22,7 @@ export class TripListing implements OnInit {
   protected trips: Trip[] = [];
   protected message: string = '';
 
-  constructor(private tripDataService: TripDataService, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(private tripDataService: TripDataService, private router: Router, private cdr: ChangeDetectorRef, private authenticationService: Authentication) {
     console.log('trip-listing constructor');
   }
 
@@ -53,4 +54,8 @@ export class TripListing implements OnInit {
         }
     })
   } 
+
+  public isLoggedIn() {
+    return this.authenticationService.isLoggedIn();
+  }
 }

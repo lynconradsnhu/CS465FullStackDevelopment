@@ -17,6 +17,8 @@ var apiRouter = require('./app_api/routes/index');
 
 var handlebars = require('hbs');
 
+require('dotenv').config(); // Load environment variables from .env file
+
 // Bring in database
 require('./app_api/models/db');
 
@@ -69,6 +71,20 @@ app.use((req, res, next) => {
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   next();
+});
+
+// Wire in our authentication module
+var passport = require('passport');
+require('./app_api/config/passport');
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
+
+// Catch unauthorized error and create 401
+app.use((err, req, res, next) => {
+  if (err.name === 'UnauthorizedError') {
+    res.status(401).json({ message: 'Unauthorized' });
+  }
 });
 
 module.exports = app;
