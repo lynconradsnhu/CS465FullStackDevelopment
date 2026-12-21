@@ -1,14 +1,16 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
-import { authInterceptProvider } from './utils/jwt-interceptor';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptProvider, jwtInterceptor } from './utils/jwt-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(
+      withInterceptors([jwtInterceptor])
+    ),
     authInterceptProvider
   ]
 };
